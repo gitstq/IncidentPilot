@@ -1,0 +1,20 @@
+{
+  "alertname": "HighCPUUsage",
+  "severity": "critical",
+  "title": "High CPU usage detected on web-server-01",
+  "description": "CPU usage has exceeded 90% for the last 10 minutes on instance web-server-01",
+  "source": "prometheus",
+  "generatorURL": "http://prometheus:9090/graph?g0.expr=cpu_usage",
+  "labels": {
+    "alertname": "HighCPUUsage",
+    "instance": "web-server-01",
+    "job": "web-frontend",
+    "severity": "critical",
+    "team": "platform"
+  },
+  "annotations": {
+    "summary": "CPU usage is critically high",
+    "description": "The CPU usage on web-server-01 has been above 90% for 10 minutes. This may indicate a runaway process, increased load, or resource exhaustion.",
+    "runbook_url": "https://wiki.internal/runbooks/high-cpu"
+  }
+}

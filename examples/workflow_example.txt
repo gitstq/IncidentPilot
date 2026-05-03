@@ -1,0 +1,33 @@
+# Example Investigation Workflow
+# This file defines an automated incident investigation workflow
+
+steps:
+  - name: collect_prometheus_metrics
+    type: collect
+    source: prometheus
+    description: Collect CPU, memory, disk, and error rate metrics from Prometheus
+
+  - name: collect_recent_logs
+    type: collect
+    source: logs
+    description: Gather recent log entries related to the alert
+
+  - name: check_recent_changes
+    type: collect
+    source: changes
+    description: Check for recent deployments and configuration changes
+
+  - name: analyze_root_cause
+    type: analyze
+    llm: openai
+    description: Use AI to analyze collected data and determine root cause
+
+  - name: generate_report
+    type: report
+    format: markdown
+    description: Generate investigation report in Markdown format
+
+  - name: notify_oncall
+    type: notify
+    channel: slack
+    description: Send investigation results to on-call channel
